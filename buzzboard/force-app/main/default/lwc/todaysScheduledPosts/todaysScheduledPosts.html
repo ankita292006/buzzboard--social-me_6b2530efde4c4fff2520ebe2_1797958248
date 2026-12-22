@@ -1,0 +1,49 @@
+
+<template>
+    <lightning-card title="Today's Scheduled Posts"
+                    icon-name="standard:posts">
+
+        <div class="slds-p-around_medium">
+
+            <template if:true={posts}>
+                <template for:each={posts} for:item="post">
+                    <div key={post.Id}
+                         class="slds-box slds-m-bottom_small">
+
+                        <h3 class="slds-text-heading_small">
+                            {post.Name}
+                        </h3>
+
+                        <p>Status: {post.Post_Status__c}</p>
+                        <p>Platform: {post.Platform__c}</p>
+
+                        <p>
+                            Scheduled:
+                            <lightning-formatted-date-time
+                                value={post.Scheduled_Date_Time__c}
+                                year="numeric"
+                                month="short"
+                                day="2-digit"
+                                hour="2-digit"
+                                minute="2-digit">
+                            </lightning-formatted-date-time>
+                        </p>
+
+                    </div>
+                </template>
+            </template>
+
+            <template if:true={error}>
+                <p class="slds-text-color_error">
+                    Unable to load scheduled posts.
+                </p>
+            </template>
+
+            <template if:true={isEmpty}>
+                <p>No scheduled posts found for today.</p>
+            </template>
+
+        </div>
+
+    </lightning-card>
+</template>
